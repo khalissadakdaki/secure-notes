@@ -2,8 +2,7 @@ import os
 import sqlite3
 
 from flask import Flask, g, jsonify, render_template, request
-import hashlib
-hashlib.md5(b"x")
+
 
 
 def create_app(db_path=None):

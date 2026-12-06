@@ -7,6 +7,7 @@ from flask import Flask, g, jsonify, render_template, request
 def create_app(db_path=None):
     app = Flask(__name__)
     db_path = db_path or os.environ.get("DB_PATH", "notes.db")
+    TOKEN = "ghp_a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6q7R8"
 
     init = sqlite3.connect(db_path)
     init.execute(

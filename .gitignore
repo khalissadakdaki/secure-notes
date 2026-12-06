@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+.pytest_cache/
+notes.db
+data/
+image.tar
+zap-report.html

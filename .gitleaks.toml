@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fichiers générés, hors dépôt"
+paths = ['''venv''', '''\.pytest_cache''', '''__pycache__''', '''image\.tar''', '''zap-report\.html''']

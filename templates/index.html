@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SecureNotes</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><main>
+<header><div class="logo">🔒</div><div><h1>SecureNotes</h1><p class="sub">Vos notes, dans un pipeline DevSecOps</p></div></header>
+<form class="card" id="form" autocomplete="off">
+<input id="title" maxlength="80" placeholder="Titre de la note" required>
+<textarea id="content" maxlength="500" rows="3" placeholder="Contenu (facultatif)"></textarea>
+<button type="submit">Ajouter la note</button>
+<p class="err" id="err"></p>
+</form>
+<ul id="list"></ul>
+<p class="empty" id="empty" hidden>Aucune note pour le moment</p>
+<footer><span class="dot" id="dot"></span><span id="status">Connexion…</span></footer>
+</main><script src="{{ url_for('static', filename='app.js') }}"></script></body></html>

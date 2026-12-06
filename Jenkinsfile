@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        IMAGE     = "assiaane/secure-notes"
+        IMAGE     = "khalissadakdaki/secure-notes"
         TAG       = "${BUILD_NUMBER}"
         CONTAINER = "secure-notes-app"
         PORT      = "5001"

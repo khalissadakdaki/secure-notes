@@ -2,10 +2,11 @@ FROM python:3.11-slim
 
 ARG BUILD_NUMBER=dev
 ENV APP_VERSION=${BUILD_NUMBER} PYTHONUNBUFFERED=1 DB_PATH=/app/data/notes.db
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install --no-cache-dir --upgrade pip && pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --upgrade pip && pip install --no-cache-dir -r requirements.txt && pip uninstall -y setuptools wheel
 COPY . .
 RUN useradd -m app && mkdir -p /app/data && chown -R app /app
 USER app

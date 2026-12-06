@@ -56,6 +56,7 @@ pipeline {
 
         stage('Scan image Trivy') {
             steps {
+                bat 'docker save %IMAGE%:%TAG% -o image.tar'
                 bat 'docker run --rm -v "%WORKSPACE%:/work" -v trivy-cache:/root/.cache/ aquasec/trivy:latest image --input /work/image.tar --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --skip-db-update'
             }
         }
